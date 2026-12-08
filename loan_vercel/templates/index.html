@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loan Approval Prediction</title>
+<style>
+  :root{color-scheme:light dark}
+  body{font-family:system-ui,sans-serif;max-width:420px;margin:2rem auto;padding:0 1rem}
+  label{display:block;margin-top:.8rem}
+  input,select,button{width:100%;box-sizing:border-box;padding:.6rem;margin-top:.2rem;font-size:1rem}
+  button{margin-top:1.2rem}
+</style>
+</head>
+<body>
+<h1>Loan Approval Prediction</h1>
+<form method="post">
+  {% for name, options in choices.items() %}
+  <label>{{ name.replace('_', ' ') }}{% if name == 'Credit_History' %} (1 = yes, 0 = no){% endif %}
+    <select name="{{ name }}">
+      {% for o in options %}<option {% if form.get(name) == o %}selected{% endif %}>{{ o }}</option>{% endfor %}
+    </select>
+  </label>
+  {% endfor %}
+  {% for name, text in numbers.items() %}
+  <label>{{ text }}
+    <input type="number" step="any" min="0" max="1000000" name="{{ name }}" value="{{ form.get(name, '') }}" required>
+  </label>
+  {% endfor %}
+  <button>Predict</button>
+</form>
+{% if result %}<h2>{{ result }}</h2>{% endif %}
+{% if error %}<p>{{ error }}</p>{% endif %}
+<p><small>Educational project only. Not a real lending decision.</small></p>
+</body>
+</html>
